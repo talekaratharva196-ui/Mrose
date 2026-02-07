@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day ❤️</title>
+
+<style>
+/* Base styling */
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #fff0f3, #ffd6e0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+/* Main container */
+.container {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* Main Rose Emoji */
+.rose {
+    font-size: 9rem;
+    animation: grow 2s ease-out, sway 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 25px rgba(255, 77, 109, 0.6));
+}
+
+/* Heading */
+h1 {
+    color: #c9184a;
+    font-size: 2.7rem;
+    margin: 10px 0;
+    text-shadow: 0 0 12px rgba(255, 77, 109, 0.5);
+}
+
+/* Message text */
+#message {
+    color: #590d22;
+    font-size: 1.3rem;
+    max-width: 340px;
+    line-height: 1.6;
+    margin: 10px auto;
+    min-height: 90px;
+}
+
+/* Heart */
+.heart {
+    font-size: 2rem;
+    animation: beat 1s infinite alternate;
+}
+
+/* Music button */
+.music-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+
+/* Falling petals */
+.petal {
+    position: absolute;
+    top: -20px;
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+/* Animations */
+@keyframes grow {
+    from { transform: scale(0) translateY(80px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes sway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+@keyframes beat {
+    to { transform: scale(1.4); }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="rose">🌹</div>
+
+    <h1>Happy Rose Day</h1>
+
+    <p id="message"></p>
+
+    <div class="heart">❤️</div><br>
+
+    <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+</div>
+
+<!-- Background Music -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+/* Typing Effect */
+const text = "Your love is like the fragrance of a rose — it refreshes me when I feel weary, comforts me when my heart feels heavy, and gently lifts me when sadness finds me. I choose you, today and always. ❤️";
+let index = 0;
+
+function typeText() {
+    if (index < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 45);
+    }
+}
+typeText();
+
+/* Falling Rose Emojis */
+const petals = ["🌹", "🌸", "💐"];
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (Math.random() * 20 + 15) + "px";
+    petal.style.animationDuration = (Math.random() * 5 + 6) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 11000);
+}
+setInterval(createPetal, 700);
+
+/* Music toggle */
+const music = document.getElementById("music");
+function toggleMusic() {
+    music.paused ? music.play() : music.pause();
+}
+</script>
+
+</body>
+</html>
+	  	
